@@ -50,12 +50,11 @@ def get_watermark(con):
     """The latest last_modified_date already loaded, or None if raw_phb doesn't exist yet."""
     table_exists = con.sql(
         "SELECT COUNT(*) FROM information_schema.tables WHERE table_name = 'raw_phb'"
-    ).fetchone()[0][0]
+    ).fetchall()[0][0]
     if not table_exists:
         return None
-    
-        return con.sql("SELECT MAX(last_modified_date) FROM raw_phb").fetchall()[0][0]
- 
+
+    return con.sql("SELECT MAX(last_modified_date) FROM raw_phb").fetchall()[0][0]
  
 def main():
     RAW_DIR.mkdir(parents=True, exist_ok=True)
